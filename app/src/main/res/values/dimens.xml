@@ -17,9 +17,5 @@
     <dimen name="category_row_height">36dp</dimen>
     <dimen name="category_dot_size">10dp</dimen>
     <dimen name="caution_icon_size">20dp</dimen>
-
-    <dimen name="scale_bar_height">12dp</dimen>
-    <dimen name="scale_marker_width">14dp</dimen>
-    <dimen name="scale_marker_height">8dp</dimen>
     <dimen name="you_tag_padding_horizontal">8dp</dimen>
 </resources>

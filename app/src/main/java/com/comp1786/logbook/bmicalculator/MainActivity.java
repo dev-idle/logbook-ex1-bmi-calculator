@@ -30,7 +30,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.Guideline;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -56,10 +55,6 @@ public class MainActivity extends AppCompatActivity {
     private static final String STATE_RESULT_SHOWN = "result_shown";
     private static final String STATE_ABOUT_SHOWN = "about_shown";
 
-    // BMI range of the scale bar in content_result.xml.
-    private static final BigDecimal SCALE_MIN = new BigDecimal("15");
-    private static final BigDecimal SCALE_SPAN = new BigDecimal("30");
-    private static final int SCALE_POSITION_DECIMALS = 4;
     // Smallest BMI step at two decimal places.
     private static final BigDecimal BMI_STEP = new BigDecimal("0.01");
 
@@ -68,7 +63,6 @@ public class MainActivity extends AppCompatActivity {
     private TextView bmiValueText;
     private TextView categoryLabel;
     private TextView summaryText;
-    private Guideline scaleMarkerGuide;
     private LinearLayout categoryTable;
     private TextView normalRangeText;
     private View cautionBox;
@@ -184,7 +178,6 @@ public class MainActivity extends AppCompatActivity {
         bmiValueText = findViewById(R.id.bmi_value);
         categoryLabel = findViewById(R.id.category_label);
         summaryText = findViewById(R.id.summary_text);
-        scaleMarkerGuide = findViewById(R.id.scale_marker_guide);
         categoryTable = findViewById(R.id.category_table);
         normalRangeText = findViewById(R.id.normal_range_text);
         cautionBox = findViewById(R.id.caution_box);
@@ -256,7 +249,6 @@ public class MainActivity extends AppCompatActivity {
         boolean withinNhsRange = weightUnit.isWithinNhsRange(weightAmount)
                 && height.unit.isWithinNhsRange(heightAmount);
         cautionBox.setVisibility(withinNhsRange ? View.GONE : View.VISIBLE);
-        moveScaleMarker(bmi);
         highlightCategory(category);
         normalRangeText.setText(getString(R.string.result_normal_range,
                 formatValue(weightUnit, minimum), formatValue(weightUnit, maximum)));
@@ -287,13 +279,6 @@ public class MainActivity extends AppCompatActivity {
     /** Rounds a gap up to the weight unit's precision so it never shows as zero. */
     private BigDecimal roundUp(BigDecimal difference) {
         return difference.setScale(weight.unit.getDecimals(), RoundingMode.UP);
-    }
-
-    private void moveScaleMarker(BigDecimal bmi) {
-        float position = bmi.subtract(SCALE_MIN)
-                .divide(SCALE_SPAN, SCALE_POSITION_DECIMALS, RoundingMode.HALF_UP).floatValue();
-        position = Math.max(0f, Math.min(1f, position));
-        scaleMarkerGuide.setGuidelinePercent(position);
     }
 
     private void highlightCategory(BmiCategory current) {
