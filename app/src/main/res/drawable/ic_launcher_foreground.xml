@@ -4,7 +4,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group android:translateY="4">
-        <!-- WHO categories on the BMI 15 to 45 scale used in the result card -->
+        <!-- WHO categories on a BMI scale from 15 to 45 -->
         <path
             android:pathData="M30,62A24,24 0,0 1,31.59 53.4"
             android:strokeWidth="9"

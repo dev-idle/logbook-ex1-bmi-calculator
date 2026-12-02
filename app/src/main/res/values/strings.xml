@@ -47,12 +47,6 @@
     <string name="category_range_between">%1$s&#8211;%2$s</string>
     <string name="category_range_or_more">%1$s or more</string>
 
-    <string name="scale_18_5" translatable="false">18.5</string>
-    <string name="scale_25" translatable="false">25</string>
-    <string name="scale_30" translatable="false">30</string>
-    <string name="scale_35" translatable="false">35</string>
-    <string name="scale_40" translatable="false">40</string>
-
     <string name="unit_kg" translatable="false">kg</string>
     <string name="unit_lb" translatable="false">lb</string>
     <string name="unit_st" translatable="false">st</string>

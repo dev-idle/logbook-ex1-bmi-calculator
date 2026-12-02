@@ -13,7 +13,7 @@ categories.
 - Result card with:
   - the BMI to two decimal places and its WHO category
   - how far the weight is from the normal range
-  - a color scale and the category table
+  - the category table
   - the normal weight range for the height
 - A caution when an entry is outside the range of the NHS adult calculator.
 - Light and dark themes, a two-column landscape layout, and a result that is
@@ -53,7 +53,7 @@ the unit changes is rounded to the precision of the new unit.
 
 ## Build and run
 
-- Android Studio with its bundled JDK, AGP 9.4.1 and Gradle 9.6.0.
+- Android Studio with its bundled JDK, AGP 9.5.3 and Gradle 9.6.0.
 - minSdk 33, targetSdk 37, Java 11.
 - Tested on a Pixel 7 Pro emulator running API 33.
 
